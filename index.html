@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie</title>
+<style>
+body{font-family:Arial;background:#fff5f5;padding:20px;max-width:600px;margin:auto}
+h1{color:#e23744} select,button{width:100%;padding:12px;margin:8px 0;font-size:16px}
+button{background:#e23744;color:white;border:none;border-radius:8px}
+.card{background:white;padding:15px;margin:10px 0;border-radius:10px;box-shadow:0 2px 8px #ddd}
+</style>
+</head>
+<body>
+<h1>🧞 Twiggy Genie</h1>
+<p>Find food by city, diet, allergy and budget</p>
+<label>City</label>
+<select id="city"><option>Bangalore</option><option>Hyderabad</option><option>Mumbai</option><option>Delhi</option><option>Chennai</option></select>
+<label>Diet</label>
+<select id="diet"><option>Veg</option><option>Non-Veg</option><option>Jain</option><option>Vegan</option></select>
+<label>Allergy</label>
+<select id="allergy"><option>None</option><option>Nuts</option><option>Dairy</option><option>Gluten</option></select>
+<label>Budget</label>
+<select id="budget"><option value="200">Under 200</option><option value="400">200-400</option><option value="1000">Above 400</option></select>
+<button onclick="find()">Find Food</button>
+<div id="result"></div>
+<script>
+const data=[
+{name:"A2B",city:"Bangalore",diet:"Veg",allergy:"None",dish:"Masala Dosa",price:120,rating:4.5},
+{name:"Paradise",city:"Hyderabad",diet:"Non-Veg",allergy:"None",dish:"Chicken Biryani",price:280,rating:4.7},
+{name:"Shree Sagar",city:"Bangalore",diet:"Veg",allergy:"Gluten",dish:"Idli Sambar",price:80,rating:4.3},
+{name:"Biryani House",city:"Chennai",diet:"Non-Veg",allergy:"Nuts",dish:"Mutton Biryani",price:350,rating:4.6},
+{name:"Jain Bhojan",city:"Mumbai",diet:"Jain",allergy:"None",dish:"Jain Thali",price:220,rating:4.4},
+{name:"Green Vegan",city:"Delhi",diet:"Vegan",allergy:"Dairy",dish:"Vegan Salad Bowl",price:250,rating:4.5},
+{name:"Udupi",city:"Mumbai",diet:"Veg",allergy:"None",dish:"Vada Pav",price:60,rating:4.2},
+{name:"Andhra Spice",city:"Hyderabad",diet:"Veg",allergy:"Nuts",dish:"Pesarattu",price:150,rating:4.4},
+];
+function find(){
+let c=document.getElementById('city').value;
+let d=document.getElementById('diet').value;
+let a=document.getElementById('allergy').value;
+let b=document.getElementById('budget').value;
+let max=b==200?200:b==400?400:1000;
+let min=b==400?200:b==1000?400:0;
+let out=data.filter(x=>x.city==c && x.diet==d && x.price>min && x.price<=max && (a=="None" || x.allergy!=a));
+let html=out.length?out.map(x=>`<div class="card"><b>${x.name}</b> - ${x.city}<br>${x.dish} - Rs.${x.price} - ⭐ ${x.rating}</div>`).join(''):"<p>No matching dishes found</p>";
+document.getElementById('result').innerHTML=html;
+}
+</script>
+</body>
+</html>
